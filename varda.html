@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varda and vsh — nillebco labs</title>
+<meta name="description" content="Varda routes tasks to coding agents and runs them in sandboxes that hold no credentials; vsh gives ready-made dev, infra and office boxes on top of it.">
+<link rel="stylesheet" href="assets/labs.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← nillebco labs</a></p>
+  <p class="eyebrow">CLI · Rust · macOS, Linux, Windows</p>
+  <h1>Varda and vsh</h1>
+  <p class="lead">Hand the work to coding agents, keep the keys. Varda takes items from your issue tracker or a folder of markdown, routes each to an agent, runs it in a sandbox that holds none of your credentials, and posts the recap back. vsh puts ready-made boxes on top.</p>
+
+  <h2>How it works</h2>
+  <div class="flow">
+    <span>📥 pull</span><span class="arrow">→</span>
+    <span>🧭 route</span><span class="arrow">→</span>
+    <span>📦 run boxed</span><span class="arrow">→</span>
+    <span>📜 recap + commit</span>
+  </div>
+  <p>A task's project path matches a route, and the route decides which agents (Claude Code, Codex, Copilot CLI, opencode) may run there and under which isolation. The agent works under a time and token budget and must list every file it touched; the task ends in <code>review</code>, <code>needs_user</code> or <code>failed</code>, and every update is committed to a git control plane.</p>
+
+  <h2>Varda</h2>
+  <ul class="facts">
+    <li><strong>Trackers</strong>: Azure DevOps, GitHub Issues and Jira, or one markdown file per task with no setup at all.</li>
+    <li><strong>Sandboxes</strong>: docker or podman, microsandbox microVMs, and Windows MXC process containers that need no admin rights.</li>
+    <li><strong>Credentials</strong>: scoped tokens minted on the host, an egress allowlist, and a credential injector that adds an API key to outgoing requests so the box never sees it.</li>
+    <li><strong>Orchestration</strong>: <code>varda orchestrate</code> spawns sandboxed workers into git worktrees and merges their branches back.</li>
+  </ul>
+
+  <h2 id="vsh">vsh</h2>
+  <p>Coding-agent sessions in Varda microVMs, split into boxes that never mix internet access with cloud credentials:</p>
+  <ul class="facts">
+    <li><strong><code>vsh dev</code></strong>: code and tests, with PyPI and GitHub reachable.</li>
+    <li><strong><code>vsh infra</code></strong>: Google Cloud through <a href="https://github.com/nillebco/gcp-broker">gcp-broker</a> on the host; reads are free, writes need the repo's approved policy and a confirmation on the Mac.</li>
+    <li><strong><code>vsh office</code></strong>: meeting notes and knowledge bases, with only the Drive files you pick.</li>
+  </ul>
+  <p>No box holds a git or Google token: git fetch, pull and push go through the broker, which refuses <code>main</code> and unleased force-pushes.</p>
+
+  <p>More on <a href="https://varda.nilleb.co">varda.nilleb.co</a> · source: <a href="https://github.com/nillebco/varda">varda</a>, <a href="https://github.com/nillebco/vsh">vsh</a>.</p>
+
+  <footer>nillebco EURL · <a href="./">labs.nilleb.co</a></footer>
+</main>
+</body>
+</html>

@@ -12,5 +12,7 @@ nillebco labs — static site on GitHub Pages.
 
 Sections on the home page: **Hardware** (3D printing, ESP32 assistant) and **Usability improvements**
 (Pagecast, tessera, the Raycast window switcher). Keep new desktop/browser tooling in the second one.
+**Hosted services** lists what we run (todo/Vikunja is production; Matins, analytics, connect beta;
+short links internal); the source of truth is the supervisor's `services/` manifests.
 
 Shared styles: `assets/labs.css`. Push to `main` to publish. `labs.nilleb.com` redirects here (Cloudflare).
